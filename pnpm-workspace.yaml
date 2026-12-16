@@ -1,0 +1,10 @@
+nodeLinker: hoisted
+
+allowBuilds:
+  electron: true
+  esbuild: true
+  msedge-tts: false
+  uiohook-napi: false
+
+overrides:
+  "@xmcl/unzip": 2.1.2
