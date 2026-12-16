@@ -1,0 +1,40 @@
+import type { Row } from "../build";
+
+// Порядок: ru, uk, en, pl, de, es, fr, pt, tr, ja, zh-CN
+const callsFormat: Row[] = [
+  // ---------- lib/calls.ts ----------
+  ["Звонок отклонён", "Дзвінок відхилено", "Call declined", "Połączenie odrzucone", "Anruf abgelehnt", "Llamada rechazada", "Appel refusé", "Chamada recusada", "Arama reddedildi", "通話は拒否されました", "通话已被拒绝"],
+  ["Вы не участник этой группы", "Ви не учасник цієї групи", "You're not a member of this group", "Nie jesteś członkiem tej grupy", "Du bist kein Mitglied dieser Gruppe", "No eres miembro de este grupo", "Vous n'êtes pas membre de ce groupe", "Você não é membro deste grupo", "Bu grubun üyesi değilsin", "あなたはこのグループのメンバーではありません", "你不是该群组的成员"],
+  ["Нет доступа к микрофону. Проверьте разрешения системы и выбранный микрофон", "Немає доступу до мікрофона. Перевірте дозволи системи та вибраний мікрофон", "No microphone access. Check your system permissions and the selected microphone", "Brak dostępu do mikrofonu. Sprawdź uprawnienia systemu i wybrany mikrofon", "Kein Zugriff auf das Mikrofon. Prüfe die Systemberechtigungen und das ausgewählte Mikrofon", "Sin acceso al micrófono. Revisa los permisos del sistema y el micrófono seleccionado", "Accès au micro impossible. Vérifiez les autorisations du système et le micro sélectionné", "Sem acesso ao microfone. Verifique as permissões do sistema e o microfone selecionado", "Mikrofona erişilemiyor. Sistem izinlerini ve seçili mikrofonu kontrol et", "マイクにアクセスできません。システムの権限と選択中のマイクを確認してください", "无法访问麦克风。请检查系统权限和所选麦克风"],
+  ["Не удалось подключиться к звонку", "Не вдалося підключитися до дзвінка", "Couldn't join the call", "Nie udało się dołączyć do połączenia", "Beitritt zum Anruf fehlgeschlagen", "No se pudo unir a la llamada", "Impossible de rejoindre l'appel", "Não foi possível entrar na chamada", "Aramaya bağlanılamadı", "通話に接続できませんでした", "无法加入通话"],
+  ["В звонке уже {n} человек: это максимум", "У дзвінку вже {n} осіб: це максимум", "The call already has {n} people, which is the maximum", "W rozmowie jest już {n} osób, to maksimum", "Im Anruf sind bereits {n} Personen – das ist das Maximum", "Ya hay {n} personas en la llamada: es el máximo", "L'appel compte déjà {n} personnes : c'est le maximum", "Já há {n} pessoas na chamada: esse é o máximo", "Aramada zaten {n} kişi var: bu üst sınır", "通話にはすでに{n}人が参加しています。これが上限です", "通话中已有 {n} 人,已达上限"],
+  ["Админ группы отключил вам микрофон", "Адмін групи вимкнув вам мікрофон", "The group admin muted your microphone", "Administrator grupy wyłączył Ci mikrofon", "Der Gruppenadmin hat dein Mikrofon stummgeschaltet", "El administrador del grupo silenció tu micrófono", "L'administrateur du groupe a coupé votre micro", "O administrador do grupo silenciou seu microfone", "Grup yöneticisi mikrofonunu kapattı", "グループ管理者があなたのマイクをミュートしました", "群管理员已关闭你的麦克风"],
+  ["Админ группы вернул вам микрофон", "Адмін групи повернув вам мікрофон", "The group admin unmuted your microphone", "Administrator grupy przywrócił Ci mikrofon", "Der Gruppenadmin hat dein Mikrofon wieder freigegeben", "El administrador del grupo activó de nuevo tu micrófono", "L'administrateur du groupe a rétabli votre micro", "O administrador do grupo reativou seu microfone", "Grup yöneticisi mikrofonunu geri açtı", "グループ管理者があなたのマイクのミュートを解除しました", "群管理员已恢复你的麦克风"],
+  ["Никто не ответил", "Ніхто не відповів", "Nobody answered", "Nikt nie odpowiedział", "Niemand hat geantwortet", "Nadie respondió", "Personne n'a répondu", "Ninguém atendeu", "Kimse cevap vermedi", "誰も応答しませんでした", "无人接听"],
+  ["Звонок завершён: вы остались одни", "Дзвінок завершено: ви залишилися самі", "Call ended: you're the only one left", "Połączenie zakończone: zostałeś sam", "Anruf beendet: Du bist allein übrig", "Llamada finalizada: te quedaste solo", "Appel terminé : vous êtes resté seul", "Chamada encerrada: você ficou sozinho", "Arama bitti: yalnız kaldın", "通話終了:あなただけが残りました", "通话已结束:只剩你一人"],
+  ["Не удалось получить список экранов. На macOS разрешите «Запись экрана» в настройках системы", "Не вдалося отримати список екранів. На macOS дозвольте «Запис екрана» в налаштуваннях системи", "Couldn't get the list of screens. On macOS, allow “Screen Recording” in system settings", "Nie udało się pobrać listy ekranów. W macOS zezwól na „Nagrywanie ekranu” w ustawieniach systemu", "Bildschirmliste konnte nicht abgerufen werden. Erlaube unter macOS in den Systemeinstellungen „Bildschirmaufnahme“", "No se pudo obtener la lista de pantallas. En macOS, permite «Grabación de pantalla» en los ajustes del sistema", "Impossible d'obtenir la liste des écrans. Sur macOS, autorisez « Enregistrement de l'écran » dans les réglages système", "Não foi possível obter a lista de telas. No macOS, permita “Gravação de Tela” nas configurações do sistema", "Ekran listesi alınamadı. macOS'ta sistem ayarlarından “Ekran Kaydı”na izin ver", "画面の一覧を取得できませんでした。macOSではシステム設定で「画面収録」を許可してください", "无法获取屏幕列表。在 macOS 上,请在系统设置中允许“屏幕录制”"],
+  ["Не удалось начать показ экрана", "Не вдалося почати показ екрана", "Couldn't start screen sharing", "Nie udało się rozpocząć udostępniania ekranu", "Bildschirmfreigabe konnte nicht gestartet werden", "No se pudo empezar a compartir la pantalla", "Impossible de démarrer le partage d'écran", "Não foi possível iniciar o compartilhamento de tela", "Ekran paylaşımı başlatılamadı", "画面共有を開始できませんでした", "无法开始屏幕共享"],
+  ["Игрок", "Гравець", "Player", "Gracz", "Spieler", "Jugador", "Joueur", "Jogador", "Oyuncu", "プレイヤー", "玩家"],
+
+  // ---------- lib/callLog.ts ----------
+  ["{h} ч {m} мин", "{h} год {m} хв", "{h} h {m} min", "{h} godz. {m} min", "{h} Std. {m} Min.", "{h} h {m} min", "{h} h {m} min", "{h} h {m} min", "{h} sa {m} dk", "{h}時間{m}分", "{h} 小时 {m} 分钟"],
+  ["{m} мин {s} с", "{m} хв {s} с", "{m} min {s} s", "{m} min {s} s", "{m} Min. {s} Sek.", "{m} min {s} s", "{m} min {s} s", "{m} min {s} s", "{m} dk {s} sn", "{m}分{s}秒", "{m} 分 {s} 秒"],
+  ["{s} с", "{s} с", "{s} s", "{s} s", "{s} Sek.", "{s} s", "{s} s", "{s} s", "{s} sn", "{s}秒", "{s} 秒"],
+  ["Звонок", "Дзвінок", "Call", "Połączenie", "Anruf", "Llamada", "Appel", "Chamada", "Arama", "通話", "通话"],
+  ["Звонок, {d}", "Дзвінок, {d}", "Call, {d}", "Połączenie, {d}", "Anruf, {d}", "Llamada, {d}", "Appel, {d}", "Chamada, {d}", "Arama, {d}", "通話、{d}", "通话,{d}"],
+  ["Пропущенный звонок", "Пропущений дзвінок", "Missed call", "Nieodebrane połączenie", "Verpasster Anruf", "Llamada perdida", "Appel manqué", "Chamada perdida", "Cevapsız arama", "不在着信", "未接通话"],
+
+  // ---------- lib/format.ts ----------
+  ["0 мин", "0 хв", "0 min", "0 min", "0 Min.", "0 min", "0 min", "0 min", "0 dk", "0分", "0 分钟"],
+  ["меньше минуты", "менше хвилини", "less than a minute", "mniej niż minuta", "weniger als eine Minute", "menos de un minuto", "moins d'une minute", "menos de um minuto", "bir dakikadan az", "1分未満", "不到一分钟"],
+  ["{n} мин", "{n} хв", "{n} min", "{n} min", "{n} Min.", "{n} min", "{n} min", "{n} min", "{n} dk", "{n}分", "{n} 分钟"],
+  ["{n} ч", "{n} год", "{n} h", "{n} godz.", "{n} Std.", "{n} h", "{n} h", "{n} h", "{n} sa", "{n}時間", "{n} 小时"],
+  ["ещё не запускали", "ще не запускали", "never launched", "jeszcze nie uruchamiano", "noch nie gestartet", "aún no se ha iniciado", "jamais lancé", "ainda não iniciado", "henüz başlatılmadı", "まだ起動されていません", "尚未启动"],
+  ["только что", "щойно", "just now", "przed chwilą", "gerade eben", "justo ahora", "à l'instant", "agora mesmo", "az önce", "たった今", "刚刚"],
+  ["{n} мин назад", "{n} хв тому", "{n} min ago", "{n} min temu", "vor {n} Min.", "hace {n} min", "il y a {n} min", "há {n} min", "{n} dk önce", "{n}分前", "{n} 分钟前"],
+  ["{n} ч назад", "{n} год тому", "{n} h ago", "{n} godz. temu", "vor {n} Std.", "hace {n} h", "il y a {n} h", "há {n} h", "{n} sa önce", "{n}時間前", "{n} 小时前"],
+  ["вчера", "вчора", "yesterday", "wczoraj", "gestern", "ayer", "hier", "ontem", "dün", "昨日", "昨天"],
+  ["{n} дн. назад", "{n} дн. тому", "{n} d ago", "{n} dni temu", "vor {n} Tg.", "hace {n} d", "il y a {n} j", "há {n} d", "{n} gün önce", "{n}日前", "{n} 天前"],
+];
+
+export default callsFormat;

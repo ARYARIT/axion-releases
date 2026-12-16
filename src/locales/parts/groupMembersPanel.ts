@@ -1,0 +1,42 @@
+import type { Row } from "../build";
+
+// GroupMembersPanel.vue
+// [ru (ключ), uk, en, pl, de, es, fr, pt, tr, ja, zh-CN]
+const rows: Row[] = [
+  ["Закрыть", "Закрити", "Close", "Zamknij", "Schließen", "Cerrar", "Fermer", "Fechar", "Kapat", "閉じる", "关闭"],
+  ["Участники группы", "Учасники групи", "Group members", "Członkowie grupy", "Gruppenmitglieder", "Miembros del grupo", "Membres du groupe", "Membros do grupo", "Grup üyeleri", "グループのメンバー", "群组成员"],
+  ["Группа", "Група", "Group", "Grupa", "Gruppe", "Grupo", "Groupe", "Grupo", "Grup", "グループ", "群组"],
+  ["Сменить иконку", "Змінити іконку", "Change icon", "Zmień ikonę", "Symbol ändern", "Cambiar icono", "Changer l'icône", "Alterar ícone", "Simgeyi değiştir", "アイコンを変更", "更换图标"],
+  ["Убрать", "Прибрати", "Remove", "Usuń", "Entfernen", "Quitar", "Retirer", "Remover", "Kaldır", "削除", "移除"],
+  ["Название группы", "Назва групи", "Group name", "Nazwa grupy", "Gruppenname", "Nombre del grupo", "Nom du groupe", "Nome do grupo", "Grup adı", "グループ名", "群组名称"],
+  ["Сохранить", "Зберегти", "Save", "Zapisz", "Speichern", "Guardar", "Enregistrer", "Salvar", "Kaydet", "保存", "保存"],
+  ["Участников: {n} из {max}.", "Учасників: {n} з {max}.", "Members: {n} of {max}.", "Członków: {n} z {max}.", "Mitglieder: {n} von {max}.", "Miembros: {n} de {max}.", "Membres : {n} sur {max}.", "Membros: {n} de {max}.", "Üyeler: {n} / {max}.", "メンバー: {n} / {max}。", "成员：{n} / {max}。"],
+  ["Вы админ этой группы.", "Ви адмін цієї групи.", "You are an admin of this group.", "Jesteś administratorem tej grupy.", "Du bist Admin dieser Gruppe.", "Eres administrador de este grupo.", "Vous êtes administrateur de ce groupe.", "Você é administrador deste grupo.", "Bu grubun yöneticisisiniz.", "あなたはこのグループの管理者です。", "你是该群组的管理员。"],
+  ["Управлять группой могут только админы.", "Керувати групою можуть лише адміни.", "Only admins can manage the group.", "Grupą mogą zarządzać tylko administratorzy.", "Nur Admins können die Gruppe verwalten.", "Solo los administradores pueden gestionar el grupo.", "Seuls les administrateurs peuvent gérer le groupe.", "Somente administradores podem gerenciar o grupo.", "Grubu yalnızca yöneticiler yönetebilir.", "グループを管理できるのは管理者のみです。", "只有管理员可以管理群组。"],
+  ["Открыть профиль", "Відкрити профіль", "Open profile", "Otwórz profil", "Profil öffnen", "Abrir perfil", "Ouvrir le profil", "Abrir perfil", "Profili aç", "プロフィールを開く", "打开资料"],
+  ["вы", "ви", "you", "ty", "du", "tú", "vous", "você", "siz", "あなた", "你"],
+  ["Владелец", "Власник", "Owner", "Właściciel", "Besitzer", "Propietario", "Propriétaire", "Proprietário", "Sahip", "オーナー", "群主"],
+  ["Админ", "Адмін", "Admin", "Admin", "Admin", "Admin", "Admin", "Admin", "Yönetici", "管理者", "管理员"],
+  ["Сделать админом", "Зробити адміном", "Make admin", "Mianuj administratorem", "Zum Admin machen", "Hacer administrador", "Nommer administrateur", "Tornar administrador", "Yönetici yap", "管理者にする", "设为管理员"],
+  ["Снять админа", "Зняти адміна", "Remove admin", "Odbierz uprawnienia administratora", "Admin entziehen", "Quitar administrador", "Retirer le rôle d'administrateur", "Remover administrador", "Yöneticiliği al", "管理者を解除", "取消管理员"],
+  ["Удалить из группы", "Видалити з групи", "Remove from group", "Usuń z grupy", "Aus der Gruppe entfernen", "Eliminar del grupo", "Retirer du groupe", "Remover do grupo", "Gruptan çıkar", "グループから削除", "移出群组"],
+  ["Добавить участников", "Додати учасників", "Add members", "Dodaj członków", "Mitglieder hinzufügen", "Añadir miembros", "Ajouter des membres", "Adicionar membros", "Üye ekle", "メンバーを追加", "添加成员"],
+  ["Все ваши друзья уже в этой группе.", "Усі ваші друзі вже в цій групі.", "All your friends are already in this group.", "Wszyscy Twoi znajomi są już w tej grupie.", "Alle deine Freunde sind schon in dieser Gruppe.", "Todos tus amigos ya están en este grupo.", "Tous vos amis sont déjà dans ce groupe.", "Todos os seus amigos já estão neste grupo.", "Tüm arkadaşlarınız zaten bu grupta.", "フレンドは全員すでにこのグループにいます。", "你的好友都已在这个群组中。"],
+  ["Добавить выбранных", "Додати вибраних", "Add selected", "Dodaj wybranych", "Ausgewählte hinzufügen", "Añadir seleccionados", "Ajouter la sélection", "Adicionar selecionados", "Seçilenleri ekle", "選択したメンバーを追加", "添加所选成员"],
+  ["Выйти из группы", "Вийти з групи", "Leave group", "Opuść grupę", "Gruppe verlassen", "Salir del grupo", "Quitter le groupe", "Sair do grupo", "Gruptan ayrıl", "グループから退出", "退出群组"],
+  ["Название изменено", "Назву змінено", "Name changed", "Zmieniono nazwę", "Name geändert", "Nombre cambiado", "Nom modifié", "Nome alterado", "Ad değiştirildi", "名前を変更しました", "名称已更改"],
+  ["Иконка группы обновлена", "Іконку групи оновлено", "Group icon updated", "Zaktualizowano ikonę grupy", "Gruppensymbol aktualisiert", "Icono del grupo actualizado", "Icône du groupe mise à jour", "Ícone do grupo atualizado", "Grup simgesi güncellendi", "グループアイコンを更新しました", "群组图标已更新"],
+  ["Иконка убрана", "Іконку прибрано", "Icon removed", "Usunięto ikonę", "Symbol entfernt", "Icono quitado", "Icône retirée", "Ícone removido", "Simge kaldırıldı", "アイコンを削除しました", "图标已移除"],
+  ["{name} теперь админ", "{name} тепер адмін", "{name} is now an admin", "{name} jest teraz administratorem", "{name} ist jetzt Admin", "{name} ahora es administrador", "{name} est maintenant administrateur", "{name} agora é administrador", "{name} artık yönetici", "{name} が管理者になりました", "{name} 现在是管理员"],
+  ["{name} больше не админ", "{name} більше не адмін", "{name} is no longer an admin", "{name} nie jest już administratorem", "{name} ist kein Admin mehr", "{name} ya no es administrador", "{name} n'est plus administrateur", "{name} não é mais administrador", "{name} artık yönetici değil", "{name} は管理者ではなくなりました", "{name} 不再是管理员"],
+  ["Удалить {name} из группы?", "Видалити {name} з групи?", "Remove {name} from the group?", "Usunąć {name} z grupy?", "{name} aus der Gruppe entfernen?", "¿Eliminar a {name} del grupo?", "Retirer {name} du groupe ?", "Remover {name} do grupo?", "{name} gruptan çıkarılsın mı?", "{name} をグループから削除しますか？", "要将 {name} 移出群组吗？"],
+  ["{name} удалён из группы", "{name} видалено з групи", "{name} was removed from the group", "{name} został usunięty z grupy", "{name} wurde aus der Gruppe entfernt", "{name} fue eliminado del grupo", "{name} a été retiré du groupe", "{name} foi removido do grupo", "{name} gruptan çıkarıldı", "{name} をグループから削除しました", "{name} 已被移出群组"],
+  ["В группе может быть не больше {n} участников", "У групі може бути не більше {n} учасників", "A group can have at most {n} members", "W grupie może być najwyżej {n} członków", "Eine Gruppe kann höchstens {n} Mitglieder haben", "Un grupo puede tener como máximo {n} miembros", "Un groupe peut avoir {n} membres au maximum", "Um grupo pode ter no máximo {n} membros", "Bir grupta en fazla {n} üye olabilir", "グループのメンバーは最大 {n} 人です", "群组最多可有 {n} 名成员"],
+  ["Участники добавлены", "Учасників додано", "Members added", "Dodano członków", "Mitglieder hinzugefügt", "Miembros añadidos", "Membres ajoutés", "Membros adicionados", "Üyeler eklendi", "メンバーを追加しました", "成员已添加"],
+  ["Владельцем станет другой участник.", "Власником стане інший учасник.", "Another member will become the owner.", "Właścicielem zostanie inny członek.", "Ein anderes Mitglied wird Besitzer.", "Otro miembro pasará a ser el propietario.", "Un autre membre deviendra propriétaire.", "Outro membro se tornará o proprietário.", "Sahibi başka bir üye olacak.", "別のメンバーがオーナーになります。", "将由其他成员成为群主。"],
+  ["Вы последний участник, группа будет удалена.", "Ви останній учасник, групу буде видалено.", "You are the last member, so the group will be deleted.", "Jesteś ostatnim członkiem, grupa zostanie usunięta.", "Du bist das letzte Mitglied, die Gruppe wird gelöscht.", "Eres el último miembro, el grupo se eliminará.", "Vous êtes le dernier membre, le groupe sera supprimé.", "Você é o último membro, o grupo será excluído.", "Son üye sizsiniz, grup silinecek.", "最後のメンバーのため、グループは削除されます。", "你是最后一名成员，群组将被删除。"],
+  ["Выйти из группы «{name}»?", "Вийти з групи «{name}»?", "Leave the group “{name}”?", "Opuścić grupę „{name}”?", "Gruppe „{name}“ verlassen?", "¿Salir del grupo «{name}»?", "Quitter le groupe « {name} » ?", "Sair do grupo “{name}”?", "“{name}” grubundan ayrılmak istiyor musunuz?", "グループ「{name}」から退出しますか？", "要退出群组“{name}”吗？"],
+  ["Вы вышли из группы", "Ви вийшли з групи", "You left the group", "Opuszczono grupę", "Du hast die Gruppe verlassen", "Has salido del grupo", "Vous avez quitté le groupe", "Você saiu do grupo", "Gruptan ayrıldınız", "グループから退出しました", "你已退出群组"],
+];
+
+export default rows;

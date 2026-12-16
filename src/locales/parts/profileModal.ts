@@ -1,0 +1,43 @@
+import type { Row } from "../build";
+
+// PlayerProfileModal.vue
+// [ru (ключ), uk, en, pl, de, es, fr, pt, tr, ja, zh-CN]
+const rows: Row[] = [
+  ["Профиль игрока", "Профіль гравця", "Player profile", "Profil gracza", "Spielerprofil", "Perfil del jugador", "Profil du joueur", "Perfil do jogador", "Oyuncu profili", "プレイヤープロフィール", "玩家资料"],
+  ["Закрыть", "Закрити", "Close", "Zamknij", "Schließen", "Cerrar", "Fermer", "Fechar", "Kapat", "閉じる", "关闭"],
+  ["Загружаем профиль…", "Завантажуємо профіль…", "Loading profile…", "Wczytywanie profilu…", "Profil wird geladen …", "Cargando perfil…", "Chargement du profil…", "Carregando perfil…", "Profil yükleniyor…", "プロフィールを読み込み中…", "正在加载资料…"],
+  ["Не удалось загрузить профиль. Проверьте интернет и попробуйте ещё раз.", "Не вдалося завантажити профіль. Перевірте інтернет і спробуйте ще раз.", "Couldn't load the profile. Check your internet connection and try again.", "Nie udało się wczytać profilu. Sprawdź połączenie z internetem i spróbuj ponownie.", "Das Profil konnte nicht geladen werden. Prüfe deine Internetverbindung und versuche es erneut.", "No se pudo cargar el perfil. Comprueba tu conexión a internet e inténtalo de nuevo.", "Impossible de charger le profil. Vérifiez votre connexion internet et réessayez.", "Não foi possível carregar o perfil. Verifique sua internet e tente novamente.", "Profil yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.", "プロフィールを読み込めませんでした。インターネット接続を確認して、もう一度お試しください。", "无法加载资料。请检查网络后重试。"],
+  ["Рамка: {name}", "Рамка: {name}", "Frame: {name}", "Ramka: {name}", "Rahmen: {name}", "Marco: {name}", "Cadre : {name}", "Moldura: {name}", "Çerçeve: {name}", "フレーム: {name}", "边框：{name}"],
+  ["Играет: {game}", "Грає: {game}", "Playing: {game}", "Gra: {game}", "Spielt: {game}", "Jugando: {game}", "En jeu : {game}", "Jogando: {game}", "Oynuyor: {game}", "プレイ中: {game}", "正在玩：{game}"],
+  ["В сети", "У мережі", "Online", "Online", "Online", "En línea", "En ligne", "Online", "Çevrimiçi", "オンライン", "在线"],
+  ["Неактивен", "Неактивний", "Away", "Nieaktywny", "Abwesend", "Ausente", "Absent", "Ausente", "Uzakta", "退席中", "离开"],
+  ["Не беспокоить", "Не турбувати", "Do not disturb", "Nie przeszkadzać", "Bitte nicht stören", "No molestar", "Ne pas déranger", "Não perturbe", "Rahatsız etmeyin", "取り込み中", "请勿打扰"],
+  ["Это вы", "Це ви", "This is you", "To ty", "Das bist du", "Eres tú", "C'est vous", "É você", "Bu sizsiniz", "あなたです", "这是你"],
+  ["В Axion с {date}", "У Axion з {date}", "On Axion since {date}", "W Axion od {date}", "Bei Axion seit {date}", "En Axion desde {date}", "Sur Axion depuis {date}", "No Axion desde {date}", "Axion'de {date} tarihinden beri", "Axion 利用開始: {date}", "加入 Axion：{date}"],
+  ["Рамка «{name}»", "Рамка «{name}»", "“{name}” frame", "Ramka „{name}”", "Rahmen „{name}“", "Marco «{name}»", "Cadre « {name} »", "Moldura “{name}”", "“{name}” çerçevesi", "フレーム「{name}」", "“{name}”边框"],
+  ["{xp} из {max} опыта", "{xp} із {max} досвіду", "{xp} of {max} XP", "{xp} z {max} XP", "{xp} von {max} XP", "{xp} de {max} XP", "{xp} sur {max} XP", "{xp} de {max} XP", "{xp} / {max} XP", "{xp} / {max} XP", "{xp} / {max} 经验"],
+  ["Опыт: {n}%", "Досвід: {n}%", "XP: {n}%", "XP: {n}%", "XP: {n} %", "XP: {n} %", "XP : {n} %", "XP: {n}%", "XP: %{n}", "経験値: {n}%", "经验：{n}%"],
+  ["До рамки «{name}» ещё {n} ур.", "До рамки «{name}» ще {n} рів.", "{n} more lvl. to the “{name}” frame", "Do ramki „{name}” jeszcze {n} poz.", "Noch {n} Lvl. bis zum Rahmen „{name}“", "{n} niv. más para el marco «{name}»", "Encore {n} niv. avant le cadre « {name} »", "Faltam {n} nív. para a moldura “{name}”", "“{name}” çerçevesine {n} sv. kaldı", "フレーム「{name}」まであと {n} レベル", "距离“{name}”边框还差 {n} 级"],
+  ["Уровень", "Рівень", "Level", "Poziom", "Level", "Nivel", "Niveau", "Nível", "Seviye", "レベル", "等级"],
+  ["Время в игре", "Час у грі", "Playtime", "Czas gry", "Spielzeit", "Tiempo de juego", "Temps de jeu", "Tempo de jogo", "Oynama süresi", "プレイ時間", "游戏时长"],
+  ["Недавно играл", "Нещодавно грав(ла)", "Recently played", "Ostatnio grane", "Zuletzt gespielt", "Jugado recientemente", "Joué récemment", "Jogado recentemente", "Son oynananlar", "最近プレイ", "最近玩过"],
+  ["{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}", "{loader}, Minecraft {version}"],
+  ["{time} всего. Последний запуск: {ago}", "{time} загалом. Останній запуск: {ago}", "{time} total. Last launched: {ago}", "Łącznie {time}. Ostatnie uruchomienie: {ago}", "Insgesamt {time}. Zuletzt gestartet: {ago}", "{time} en total. Último inicio: {ago}", "{time} au total. Dernier lancement : {ago}", "{time} no total. Último início: {ago}", "Toplam {time}. Son başlatma: {ago}", "合計 {time}。最終起動: {ago}", "累计 {time}。上次启动：{ago}"],
+  ["Пока не запускал сборки.", "Збірки ще не запускалися.", "No modpacks launched yet.", "Nie uruchomiono jeszcze żadnych modpacków.", "Noch keine Modpacks gestartet.", "Aún no se ha iniciado ningún modpack.", "Aucun modpack lancé pour le moment.", "Nenhum modpack iniciado ainda.", "Henüz hiçbir modpack başlatılmadı.", "まだモッドパックを起動していません。", "还没有启动过任何整合包。"],
+  ["Друзья", "Друзі", "Friends", "Znajomi", "Freunde", "Amigos", "Amis", "Amigos", "Arkadaşlar", "フレンド", "好友"],
+  ["Открыть профиль: {name}", "Відкрити профіль: {name}", "Open profile: {name}", "Otwórz profil: {name}", "Profil öffnen: {name}", "Abrir perfil: {name}", "Ouvrir le profil : {name}", "Abrir perfil: {name}", "Profili aç: {name}", "プロフィールを開く: {name}", "打开资料：{name}"],
+  ["вы", "ви", "you", "ty", "du", "tú", "vous", "você", "siz", "あなた", "你"],
+  ["Друзей пока нет.", "Друзів поки немає.", "No friends yet.", "Brak znajomych.", "Noch keine Freunde.", "Aún no hay amigos.", "Aucun ami pour le moment.", "Ainda não há amigos.", "Henüz arkadaş yok.", "まだフレンドがいません。", "暂无好友。"],
+  ["Написать", "Написати", "Message", "Napisz", "Nachricht senden", "Enviar mensaje", "Écrire", "Enviar mensagem", "Mesaj gönder", "メッセージを送る", "发消息"],
+  ["Позвонить", "Зателефонувати", "Call", "Zadzwoń", "Anrufen", "Llamar", "Appeler", "Ligar", "Ara", "通話する", "通话"],
+  ["Создать группу", "Створити групу", "Create group", "Utwórz grupę", "Gruppe erstellen", "Crear grupo", "Créer un groupe", "Criar grupo", "Grup oluştur", "グループを作成", "创建群组"],
+  ["Удалить из друзей", "Видалити з друзів", "Remove friend", "Usuń ze znajomych", "Freund entfernen", "Eliminar de amigos", "Retirer de mes amis", "Remover dos amigos", "Arkadaşlıktan çıkar", "フレンドから削除", "删除好友"],
+  ["Принять заявку", "Прийняти заявку", "Accept request", "Zaakceptuj zaproszenie", "Anfrage annehmen", "Aceptar solicitud", "Accepter la demande", "Aceitar solicitação", "İsteği kabul et", "リクエストを承認", "接受请求"],
+  ["Заявка в друзья отправлена", "Заявку в друзі надіслано", "Friend request sent", "Zaproszenie wysłane", "Freundschaftsanfrage gesendet", "Solicitud de amistad enviada", "Demande d'ami envoyée", "Solicitação de amizade enviada", "Arkadaşlık isteği gönderildi", "フレンドリクエスト送信済み", "好友请求已发送"],
+  ["Добавить в друзья", "Додати в друзі", "Add friend", "Dodaj do znajomych", "Freund hinzufügen", "Añadir a amigos", "Ajouter en ami", "Adicionar aos amigos", "Arkadaş ekle", "フレンドに追加", "添加好友"],
+  ["Заявка отправлена: {name}", "Заявку надіслано: {name}", "Request sent: {name}", "Wysłano zaproszenie: {name}", "Anfrage gesendet: {name}", "Solicitud enviada: {name}", "Demande envoyée : {name}", "Solicitação enviada: {name}", "İstek gönderildi: {name}", "リクエストを送信しました: {name}", "已发送请求：{name}"],
+  ["{name} теперь у вас в друзьях", "{name} тепер у вас у друзях", "{name} is now your friend", "{name} jest teraz na Twojej liście znajomych", "{name} ist jetzt in deiner Freundesliste", "{name} ahora está en tu lista de amigos", "{name} est maintenant dans vos amis", "{name} agora está na sua lista de amigos", "{name} artık arkadaş listenizde", "{name} がフレンドリストに追加されました", "{name} 已成为你的好友"],
+  ["Удалить {name} из друзей?", "Видалити {name} з друзів?", "Remove {name} from friends?", "Usunąć {name} ze znajomych?", "{name} aus den Freunden entfernen?", "¿Eliminar a {name} de tus amigos?", "Retirer {name} de vos amis ?", "Remover {name} dos amigos?", "{name} arkadaşlarınızdan çıkarılsın mı?", "{name} をフレンドから削除しますか？", "要将 {name} 从好友中删除吗？"],
+];
+
+export default rows;
