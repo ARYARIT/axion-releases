@@ -1,0 +1,21 @@
+/* Шрифты для ников. Подключаются через @fontsource, поэтому работают офлайн внутри приложения.
+   Нужен один раз: npm i @fontsource/silkscreen @fontsource/pixelify-sans @fontsource/vt323 \
+     @fontsource/orbitron @fontsource/russo-one @fontsource/unifrakturmaguntia @fontsource/marck-script \
+     @fontsource/rubik-glitch @fontsource/rubik-vinyl @fontsource/rubik-marker-hatch @fontsource/shojumaru
+   В никах только латиница, поэтому грузим только latin. Press Start 2P в проекте уже есть. */
+@import "@fontsource/silkscreen/latin-400.css";
+@import "@fontsource/pixelify-sans/latin-400.css";
+@import "@fontsource/vt323/latin-400.css";
+@import "@fontsource/orbitron/latin-700.css";
+@import "@fontsource/russo-one/latin-400.css";
+@import "@fontsource/unifrakturmaguntia/latin-400.css";
+@import "@fontsource/marck-script/latin-400.css";
+@import "@fontsource/rubik-glitch/latin-400.css";
+@import "@fontsource/rubik-vinyl/latin-400.css";
+@import "@fontsource/rubik-marker-hatch/latin-400.css";
+@import "@fontsource/shojumaru/latin-400.css";
+@font-face {
+  font-family: "Mojangles";
+  src: url("../assets/fonts/Mojangles.otf") format("opentype");
+  font-display: swap;
+}

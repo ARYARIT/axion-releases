@@ -1,0 +1,9 @@
+/* Лаунчер не в фокусе (класс ставит lib/idle.ts): анимации стоят, размытие фона отключено.
+   Анимации не удаляются, а ставятся на паузу, поэтому при возвращении всё продолжается с того же места. */
+html.nx-idle *,
+html.nx-idle *::before,
+html.nx-idle *::after {
+  animation-play-state: paused !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

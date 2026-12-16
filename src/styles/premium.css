@@ -1,0 +1,147 @@
+/* ===== Axion: слой оформления «premium» =====
+   Только внешний вид: ничего не двигает и не меняет размеры блоков.
+   Использует цвета выбранной темы (--accent, --bg-deep, --panel, --line), поэтому работает со всеми темами.
+   Подключается последним, после остальных стилей. */
+
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --hl: inset 0 1px 0 rgba(255, 255, 255, 0.05); /* тонкая светлая кромка сверху */
+  --lift-1: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --lift-2: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Текст ---------- */
+html {
+  color-scheme: dark;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums; /* цифры одной ширины: время, уровни, счётчики */
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+}
+::selection {
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* ---------- Полосы прокрутки ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 38%, var(--line)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 38%, var(--line));
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  background-clip: content-box;
+}
+
+/* ---------- Фокус с клавиатуры ---------- */
+:is(button, a, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Отклик на действия ---------- */
+:where(button, [role="button"], .side-link, input, select, textarea) {
+  transition:
+    background-color 0.16s var(--ease),
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease),
+    transform 0.12s var(--ease),
+    filter 0.16s var(--ease);
+}
+:where(button, [role="button"]):not(:disabled):active {
+  transform: translateY(1px);
+}
+:where(button:disabled) {
+  cursor: not-allowed;
+}
+/* главные кнопки чуть ярче при наведении */
+:where([class*="primary"]:not(:disabled):hover) {
+  filter: brightness(1.08);
+}
+
+/* ---------- Поверхности: кромка и мягкая тень ---------- */
+html .launcher-shell :is(.settings-card, .pf-block, .pf-head, .fr-side, .fr-chat, .sk-card) {
+  box-shadow: var(--hl), var(--lift-1);
+}
+html .sk-modal {
+  box-shadow: var(--hl), var(--lift-2);
+}
+/* плавающая панель «Текущая сборка / Играть» и верхняя полоса */
+:where([class*="dock"]) {
+  backdrop-filter: blur(10px) saturate(1.1);
+  box-shadow: var(--lift-2);
+}
+:where(.window-bar) {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* ---------- Карточки и плитки: лёгкий подъём при наведении ---------- */
+:where(.pack-grid > *, .sk-tile-main) {
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.18s var(--ease),
+    border-color 0.16s var(--ease);
+}
+:where(.pack-grid > *:hover, .sk-tile-main:hover) {
+  transform: translateY(-3px);
+  box-shadow: var(--lift-1);
+}
+
+/* ---------- Чат: свои сообщения в цвете темы (раньше был фиксированный коричневый) ---------- */
+html .launcher-shell .fr-msg.mine .fr-bubble {
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel-2, var(--panel)));
+}
+
+/* ---------- Читаемость мелкого текста ---------- */
+html .launcher-shell .sk-muted {
+  opacity: 0.74;
+}
+
+/* ---------- Заготовка для загрузки: добавьте класс skeleton к пустому блоку ---------- */
+.skeleton {
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 70%
+    )
+    0 0 / 220% 100%,
+    var(--panel);
+  animation: nx-shimmer 1.2s linear infinite;
+}
+@keyframes nx-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* ---------- Уважаем настройку системы «меньше анимации» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

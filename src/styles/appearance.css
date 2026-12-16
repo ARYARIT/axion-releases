@@ -1,0 +1,165 @@
+/* ===== Шрифт ===== */
+html[data-font="custom"] body,
+html[data-font="custom"] body * {
+  font-family: var(--app-font) !important;
+}
+
+/* ===== Режим стримера ===== */
+html.streamer :is(.sensitive, [data-sens], input[type="email"], input[name*="email" i], input[autocomplete="email"]) {
+  filter: blur(7px) !important;
+  user-select: none !important;
+}
+
+/* ===== Фон ===== */
+.launcher-shell {
+  isolation: isolate;
+}
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.app-bg img,
+.app-bg video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.app-bg-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+.launcher-shell.has-bg::after,
+.launcher-shell.bg-none::after {
+  display: none;
+}
+.launcher-shell.bg-none {
+  background-image: none;
+}
+.launcher-shell.has-bg .window-bar {
+  background: color-mix(in srgb, var(--bg-deep) 82%, transparent);
+  backdrop-filter: blur(6px);
+}
+.launcher-shell.has-bg .workspace {
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(6px);
+}
+.launcher-shell.has-bg .side-menu {
+  background: color-mix(in srgb, var(--bg-deep) 78%, transparent);
+}
+
+/* ===== Скругление углов ===== */
+html[data-rounded="1"] :is(
+    button, input, select, textarea,
+    [class*="card"], [class*="modal"], [class*="menu"], [class*="dock"], [class*="panel"],
+    .toast, .bg-preview, .sw-toggle i, .sw-toggle i::after, .theme-card i, .theme-card i b
+  ):not([class*="dot"]):not([class*="avatar"]):not([class*="head"]):not(.window-control) {
+  border-radius: var(--radius) !important;
+}
+
+/* ===== Боковая панель справа (обычный стиль) ===== */
+.launcher-shell.sb-right:not(.sbs-hover) .launcher-body {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+}
+.launcher-shell.sb-right:not(.sbs-hover) .workspace {
+  flex: 1;
+  min-width: 0;
+}
+.launcher-shell.sb-right:not(.sbs-hover) .side-menu {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+.launcher-shell.sb-right .xp-particles {
+  inset: 62px 225px 0 0;
+}
+.launcher-shell.sb-right.collapsed .xp-particles {
+  inset: 62px 76px 0 0;
+}
+.launcher-shell.sbs-hover .xp-particles {
+  inset: 62px 0 0 0;
+}
+
+/* ===== Скрытая боковая панель ===== */
+.launcher-shell.sbs-hover .launcher-body {
+  position: relative;
+}
+.launcher-shell .sidebar-hotzone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  z-index: 40;
+}
+.launcher-shell.sb-right .sidebar-hotzone {
+  left: auto;
+  right: 0;
+}
+.launcher-shell.sbs-hover .side-menu {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 68px !important;
+  min-width: 0 !important;
+  flex: none;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--line);
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.45);
+  transform: translateX(-105%) !important;
+  transition: transform 0.18s ease;
+}
+.launcher-shell.sbs-hover.sb-right .side-menu {
+  left: auto !important;
+  right: 0 !important;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.45);
+  transform: translateX(105%) !important;
+}
+.launcher-shell.sbs-hover.peek .side-menu {
+  transform: translateX(0) !important;
+}
+.launcher-shell.sbs-hover .workspace {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.launcher-shell.sbs-hover .side-menu :is(.link-text, .menu-label, .collapse-button, .user-text, .user-arrow) {
+  display: none !important;
+}
+.launcher-shell.sbs-hover .side-menu nav,
+.launcher-shell.sbs-hover .side-menu .side-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.launcher-shell.sbs-hover .side-menu .side-bottom {
+  margin-top: auto;
+}
+.launcher-shell.sbs-hover .side-menu .side-link,
+.launcher-shell.sbs-hover .side-menu .user-mini {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  justify-content: center;
+}
+.launcher-shell.sbs-hover .side-menu .side-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  margin: 0;
+}
