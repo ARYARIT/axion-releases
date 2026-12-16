@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NexusMC — почта подтверждена</title>
+  <style>
+    :root {
+      --bg: #10090b;
+      --card: #1a1013;
+      --text: #f4ece6;
+      --muted: rgba(244, 236, 230, 0.6);
+      --accent: #ff9d2e;
+      --ok: #5fd07a;
+      --bad: #ff6b5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #2a1408 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 32px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+    .icon {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      border: 2px solid var(--ok);
+      color: var(--ok);
+      background: rgba(95, 208, 122, 0.1);
+      animation: pop 0.5s ease-out;
+    }
+    .error .icon {
+      border-color: var(--bad);
+      color: var(--bad);
+      background: rgba(255, 107, 94, 0.1);
+    }
+    @keyframes pop {
+      0% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p { margin: 0 0 8px; color: var(--muted); line-height: 1.5; }
+    .steps {
+      margin: 24px 0 0;
+      padding: 16px;
+      text-align: left;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .steps b { color: var(--text); }
+    .hint { margin-top: 22px; font-size: 12px; opacity: 0.6; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="brand">NEXUSMC</div>
+
+    <section id="success">
+      <div class="icon">✓</div>
+      <h1>Почта подтверждена!</h1>
+      <p>Аккаунт активирован. Теперь можно играть.</p>
+      <div class="steps">
+        <b>Что дальше:</b><br />
+        1. Вернитесь в лаунчер NexusMC.<br />
+        2. Нажмите «Есть аккаунт» и войдите с вашей почтой и паролем.
+      </div>
+      <p class="hint">Эту страницу можно закрыть.</p>
+    </section>
+
+    <section id="failure" hidden>
+      <div class="icon">!</div>
+      <h1>Не удалось подтвердить</h1>
+      <p id="failure-text">Ссылка недействительна или устарела.</p>
+      <div class="steps">
+        <b>Что делать:</b><br />
+        Откройте лаунчер и попробуйте войти. Если почта не подтверждена,
+        зарегистрируйтесь заново или запросите новое письмо.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.hash.slice(1));
+      var query = new URLSearchParams(window.location.search);
+      var err = params.get("error") || query.get("error");
+      var code = params.get("error_code") || query.get("error_code");
+
+      if (err) {
+        document.getElementById("success").hidden = true;
+        document.getElementById("failure").hidden = false;
+        document.getElementById("card").classList.add("error");
+        if (code === "otp_expired") {
+          document.getElementById("failure-text").textContent =
+            "Ссылка устарела. Запросите новое письмо.";
+        }
+      }
+
+      if (window.location.hash || window.location.search) {
+        history.replaceState(null, "", window.location.pathname);
+      }
+    })();
+  </script>
+</body>
+</html>
