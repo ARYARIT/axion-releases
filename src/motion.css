@@ -1,0 +1,545 @@
+/* ==========================================================
+   Axion — система анимаций
+   Подключать ПОСЛЕ style.css и polish.css (в main.ts).
+   Анимируем только transform / opacity — это не грузит GPU.
+   ========================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 380ms;
+}
+
+/* ---------- Переключение страниц: <Transition name="page"> ---------- */
+/* Старая страница быстро гаснет, новая появляется с небольшой задержкой,
+   чтобы они не накладывались друг на друга. */
+.page-enter-active {
+  transition:
+    opacity var(--dur-base) var(--ease-out) 90ms,
+    transform var(--dur-base) var(--ease-out) 90ms;
+}
+.page-leave-active {
+  transition:
+    opacity 90ms var(--ease-in),
+    transform 90ms var(--ease-in);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ---------- Выпадающие меню: <Transition name="pop"> ---------- */
+.pop-enter-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  transform-origin: top right;
+}
+.pop-leave-active {
+  transition:
+    opacity 100ms var(--ease-in),
+    transform 100ms var(--ease-in);
+  transform-origin: top right;
+}
+.pop-enter-from,
+.pop-leave-to {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+}
+/* старые keyframes меню больше не нужны — теперь за него отвечает Transition */
+.activity-menu {
+  animation: none;
+}
+
+/* ---------- Модальные окна: <Transition name="modal"> ---------- */
+/* Подложка плавно темнеет, само окно (первый уровень внутри) выезжает. */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+.modal-enter-active > *,
+.modal-leave-active > * {
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    opacity var(--dur-base) var(--ease-out);
+}
+.modal-leave-active > * {
+  transition-timing-function: var(--ease-in);
+}
+.modal-enter-from > *,
+.modal-leave-to > * {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+}
+
+/* ---------- Тост: <Transition name="toast"> ---------- */
+/* У .toast уже есть translateX(-50%), поэтому держим его в каждом кадре. */
+.toast-enter-active {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-spring);
+}
+.toast-leave-active {
+  transition:
+    opacity 180ms var(--ease-in),
+    transform 180ms var(--ease-in);
+}
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(18px) scale(0.96);
+}
+
+/* ---------- Нижняя панель загрузки: <Transition name="dock"> ---------- */
+.dock-enter-active,
+.dock-leave-active {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.dock-enter-from,
+.dock-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ---------- Списки: <TransitionGroup name="list"> (для друзей, чатов) ---------- */
+.list-enter-active,
+.list-leave-active {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.list-enter-from {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(12px);
+}
+.list-leave-active {
+  position: absolute;
+}
+.list-move {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* ---------- Сворачивание сайдбара ---------- */
+.side-menu {
+  transition:
+    flex-basis var(--dur-slow) var(--ease-out),
+    width var(--dur-slow) var(--ease-out);
+}
+
+/* ---------- Микровзаимодействия ---------- */
+button {
+  transition-property:
+    background-color, color, border-color, box-shadow, transform, opacity;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+/* эффект нажатия на основных кнопках */
+.orange-button:not(:disabled):active,
+.quick-play-button:not(:disabled):active,
+.launch-small:not(:disabled):active,
+.logout-button:not(:disabled):active,
+.side-link:active,
+.category-tabs button:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
+}
+
+.quick-play-button:disabled {
+  opacity: 0.7;
+}
+
+/* значки непрочитанных «выпрыгивают» при появлении */
+.side-badge,
+.chat-badge {
+  animation: badgePop 0.4s var(--ease-spring);
+}
+@keyframes badgePop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* прогресс загрузки: бегущий блик */
+.download-progress i {
+  position: relative;
+  overflow: hidden;
+}
+.download-progress i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* карточки: плавный подъём и «нажатие» */
+.library-card:active {
+  transform: translateY(-2px) scale(0.99);
+  transition-duration: 80ms;
+}
+
+/* уважаем настройку «уменьшить движение» (дополняет polish.css) */
+@media (prefers-reduced-motion: reduce) {
+  .download-progress i::after,
+  .side-badge,
+  .chat-badge {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================
+   Часть 2: главная, библиотека, окно подтверждения
+   ========================================================== */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+@keyframes imgFade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Подъём блока: <Transition name="rise"> ---------- */
+.rise-enter-active {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.rise-leave-active {
+  transition:
+    opacity 120ms var(--ease-in),
+    transform 120ms var(--ease-in);
+}
+.rise-enter-from,
+.rise-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ---------- Быстрая смена кнопки (Играть ↔ Остановить) ---------- */
+.lib-bar .lib-play.swap-enter-active,
+.lib-bar .lib-play.swap-leave-active {
+  transition:
+    opacity 100ms var(--ease-out),
+    transform 100ms var(--ease-out),
+    filter 0.15s;
+}
+.lib-bar .lib-play.swap-enter-from,
+.lib-bar .lib-play.swap-leave-to {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* ---------- Главная: карточки каталога (<TransitionGroup name="card">) ---------- */
+/* Селекторы длиннее, чтобы перебить transition из scoped-стилей HomePage. */
+.hp-grid .hp-card.card-enter-active {
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+.hp-grid .hp-card.card-enter-from {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+}
+/* убираемые карточки исчезают мгновенно, иначе они держат место в сетке */
+.hp-grid .hp-card.card-leave-active {
+  transition: none !important;
+}
+/* отключаем «езду» карточек при перестановке и смене сетка ↔ список */
+.hp-card.card-nomove {
+  transition: none !important;
+}
+
+/* картинки плавно проявляются, когда загрузились */
+.hp-art-img.loaded,
+.hp-hero-img.loaded {
+  animation: imgFade 0.5s var(--ease-out);
+}
+
+/* ---------- Библиотека ---------- */
+/* блоки справа выезжают заново при выборе другой сборки (у них :key="selected.id") */
+.lib-hero {
+  animation: riseIn 0.4s var(--ease-out) backwards;
+}
+.lib-bar {
+  animation: riseIn 0.4s var(--ease-out) 60ms backwards;
+}
+.lib-cols > .lib-block {
+  animation: riseIn 0.4s var(--ease-out) 120ms backwards;
+}
+.lib-cols > .lib-block:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.lib-item {
+  animation: slideIn 0.28s var(--ease-out) backwards;
+  transition:
+    background-color 0.15s,
+    transform 0.15s var(--ease-out);
+}
+.lib-item:hover:not(.sel) {
+  transform: translateX(3px);
+}
+
+/* индикатор «сборка запущена» мягко мигает */
+.lib-live {
+  animation: liveBlink 1.6s ease-in-out infinite;
+}
+@keyframes liveBlink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.lib-play:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* полоса подготовки игры: тот же блик, что в панели загрузки */
+.lib-progress i {
+  position: relative;
+  overflow: hidden;
+}
+.lib-progress i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-live,
+  .lib-progress i::after {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================
+   Часть 3: профиль, друзья и чат, окна поверх интерфейса
+   ========================================================== */
+
+/* ---------- Общие переходы: <Transition name="fade"> и name="light" ---------- */
+.fade-enter-active,
+.fade-leave-active,
+.light-enter-active,
+.light-leave-active {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.fade-enter-from,
+.fade-leave-to,
+.light-enter-from,
+.light-leave-to {
+  opacity: 0;
+}
+/* просмотр картинки: сама картинка слегка увеличивается */
+.light-enter-active > img,
+.light-leave-active > img {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.light-enter-from > img,
+.light-leave-to > img {
+  transform: scale(0.92);
+}
+
+@keyframes tabIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes floaty {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes barGrow {
+  from {
+    width: 0;
+  }
+}
+@keyframes segOn {
+  from {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scaleY(0.3);
+  }
+}
+
+/* ---------- Игровой профиль ---------- */
+.pf-head {
+  animation: riseIn 0.4s var(--ease-out) backwards;
+}
+.pf-main > .pf-block,
+.pf-aside > .pf-block {
+  animation: riseIn 0.4s var(--ease-out) backwards;
+}
+.pf-main > .pf-block:nth-child(1) { animation-delay: 60ms; }
+.pf-main > .pf-block:nth-child(2) { animation-delay: 120ms; }
+.pf-main > .pf-block:nth-child(3) { animation-delay: 180ms; }
+.pf-aside > .pf-block:nth-child(1) { animation-delay: 100ms; }
+.pf-aside > .pf-block:nth-child(2) { animation-delay: 160ms; }
+.pf-aside > .pf-block:nth-child(3) { animation-delay: 220ms; }
+
+/* сегменты опыта заполняются по очереди (--n задаётся в ProfilePage.vue) */
+.pf-xpbar i.on {
+  animation: segOn 0.35s var(--ease-out) backwards;
+  animation-delay: calc(300ms + var(--n, 0) * 35ms);
+}
+/* полоса «где проведено время» вырастает слева направо */
+.pf-timebar i {
+  animation: barGrow 0.9s var(--ease-out) 0.2s backwards;
+}
+.pf-quests li {
+  transition:
+    opacity 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* ---------- Друзья ---------- */
+.fr-addbox,
+.fr-noone {
+  animation: tabIn 0.24s var(--ease-out) backwards;
+}
+.fr-chat-head {
+  animation: tabIn 0.25s var(--ease-out) backwards;
+}
+.fr-empty {
+  animation: riseIn 0.4s var(--ease-out) backwards;
+}
+.fr-emptyicon {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+/* строки списка выезжают по очереди (первые восемь) */
+.fr-list > .fr-row,
+.fr-list > .fr-req {
+  animation: slideIn 0.28s var(--ease-out) backwards;
+}
+.fr-list > :nth-child(2) { animation-delay: 30ms; }
+.fr-list > :nth-child(3) { animation-delay: 60ms; }
+.fr-list > :nth-child(4) { animation-delay: 90ms; }
+.fr-list > :nth-child(5) { animation-delay: 120ms; }
+.fr-list > :nth-child(6) { animation-delay: 150ms; }
+.fr-list > :nth-child(7) { animation-delay: 180ms; }
+.fr-list > :nth-child(8) { animation-delay: 210ms; }
+
+.fr-unread {
+  animation: badgePop 0.4s var(--ease-spring);
+}
+.fr-ava[role="button"] {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.fr-ava[role="button"]:hover {
+  transform: scale(1.06);
+}
+.fr-send:not(:disabled):active,
+.fr-tool:not(:disabled):active {
+  transform: scale(0.92);
+}
+
+/* новые сообщения: анимируются только последние десять, чтобы длинная
+   история не «мигала» при открытии чата */
+.fr-msg .fr-bubble {
+  transform-origin: bottom left;
+}
+.fr-msg.mine .fr-bubble {
+  transform-origin: bottom right;
+}
+.fr-messages > .fr-msg:nth-last-child(-n + 10) .fr-bubble {
+  animation: bubbleIn 0.3s var(--ease-out) backwards;
+}
+
+/* окно смайликов и GIF раскрывается вверх от кнопки */
+.fr-pop.pop-enter-active,
+.fr-pop.pop-leave-active {
+  transform-origin: bottom left;
+}
+.fr-pop.pop-enter-from,
+.fr-pop.pop-leave-to {
+  transform: translateY(8px) scale(0.97);
+}
+
+/* ---------- Профиль игрока (окно) ---------- */
+.pp > .pp-head,
+.pp > .pp-block,
+.pp > .pp-facts,
+.pp > .pp-actions {
+  animation: riseIn 0.35s var(--ease-out) backwards;
+}
+.pp > :nth-child(3) { animation-delay: 50ms; }
+.pp > :nth-child(4) { animation-delay: 100ms; }
+.pp > :nth-child(5) { animation-delay: 150ms; }
+.pp > :nth-child(6) { animation-delay: 200ms; }
+.pp-bar i {
+  animation: barGrow 0.8s var(--ease-out) 0.25s backwards;
+}
+
+/* ---------- Создание группы ---------- */
+.gc-check > svg {
+  animation: badgePop 0.25s var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-emptyicon,
+  .fr-unread,
+  .gc-check > svg {
+    animation: none;
+  }
+}
